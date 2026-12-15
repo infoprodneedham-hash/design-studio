@@ -3,3 +3,19 @@ Allow: /
 
 # Sitemap location
 Sitemap: https://geelongdesignstudio.com/sitemap.xml
+
+# AI Search & Assistant Visibility Rules
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+# Optional AI summary file location
+# LLMs-Txt: https://geelongdesignstudio.com/llms.txt
