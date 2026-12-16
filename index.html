@@ -1633,6 +1633,303 @@ async function handleContactSubmit(event) {
   }
 }
   </script>
+<!-- Geelong Design Studio — Bottom Affiliate Slide-Out Drawer -->
+<div id="gds-affiliate-drawer" class="gds-drawer gds-is-open" role="region" aria-label="Recommended Web Tools">
+  <!-- Top Handle / Toggle Bar -->
+  <div class="gds-drawer-bar" id="gds-drawer-toggle" tabindex="0" role="button" aria-expanded="true" aria-controls="gds-drawer-body">
+    <div class="gds-bar-left">
+      <span class="gds-badge">Partner Picks</span>
+      <span class="gds-bar-title">Geelong Design Studio — Recommended DIY &amp; AI Web Tools</span>
+    </div>
+    <button type="button" class="gds-toggle-btn" aria-label="Minimize or expand partner drawer">
+      <span id="gds-toggle-label">Minimize</span>
+      <svg id="gds-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+    </button>
+  </div>
 
+  <!-- Drawer Content -->
+  <div id="gds-drawer-body" class="gds-drawer-body">
+    <div class="gds-drawer-inner">
+      <div class="gds-cards-grid">
+        
+        <!-- Partner 1: WebsiteWizard.app -->
+        <article class="gds-card">
+          <div class="gds-card-header">
+            <div>
+              <h3 class="gds-card-title">Website Wizard</h3>
+              <span class="gds-card-domain">websitewizard.app</span>
+            </div>
+            <span class="gds-price-tag">$150 One-Time</span>
+          </div>
+          <ul class="gds-pitch-list">
+            <li>Build and launch a fast, agency-grade business website in minutes without writing a single line of code.</li>
+            <li>Pay just once ($150 Core or $250 Wizard+) to export clean static files with zero monthly platform fees.</li>
+            <li>Includes customizable themes, built-in contact forms, and lifetime edits via a portable backup file.</li>
+          </ul>
+          <a href="https://websitewizard.app" target="_blank" rel="noopener sponsored" class="gds-cta-btn">
+            Explore Website Wizard &rarr;
+          </a>
+        </article>
+
+        <!-- Partner 2: ReadyMyWebsite.com -->
+        <article class="gds-card">
+          <div class="gds-card-header">
+            <div>
+              <h3 class="gds-card-title">ReadyMyWebsite</h3>
+              <span class="gds-card-domain">readymywebsite.com</span>
+            </div>
+            <span class="gds-price-tag">$49 One-Time</span>
+          </div>
+          <ul class="gds-pitch-list">
+            <li>Make your business visible and easily recommended when customers ask ChatGPT and AI search who to hire.</li>
+            <li>Run a free X-Ray scan to see what AI crawlers read, then generate a custom AI Bolt-On Pack in minutes.</li>
+            <li>Works on WordPress, Shopify, Wix, or custom HTML for a one-time $49 fee—no website rebuild needed.</li>
+          </ul>
+          <a href="https://readymywebsite.com" target="_blank" rel="noopener sponsored" class="gds-cta-btn gds-cta-secondary">
+            Scan Site Free &rarr;
+          </a>
+        </article>
+
+      </div>
+      <p class="gds-disclosure">
+        Partner recommendation from GeelongDesignStudio.com • Affiliate links may earn a commission at no extra cost to you.
+      </p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .gds-drawer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 99999;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #111827;
+    color: #f9fafb;
+    border-top: 2px solid #38bdf8;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.35);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Toggle Bar */
+  .gds-drawer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px;
+    background: #0f172a;
+    cursor: pointer;
+    user-select: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .gds-drawer-bar:hover {
+    background: #1e293b;
+  }
+
+  .gds-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .gds-badge {
+    background: #38bdf8;
+    color: #0f172a;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+
+  .gds-bar-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #f1f5f9;
+  }
+
+  .gds-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  #gds-chevron {
+    transition: transform 0.3s ease;
+  }
+
+  .gds-drawer:not(.gds-is-open) #gds-chevron {
+    transform: rotate(180deg);
+  }
+
+  /* Sliding Body */
+  .gds-drawer-body {
+    max-height: 520px;
+    overflow-y: auto;
+    transition: max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    opacity: 1;
+  }
+
+  .gds-drawer:not(.gds-is-open) .gds-drawer-body {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+  }
+
+  .gds-drawer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 20px 24px 16px;
+  }
+
+  .gds-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .gds-card {
+    background: #1f2937;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .gds-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .gds-card-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .gds-card-domain {
+    font-size: 12px;
+    color: #94a3b8;
+  }
+
+  .gds-price-tag {
+    background: rgba(56, 189, 248, 0.15);
+    color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  .gds-pitch-list {
+    margin: 0 0 16px 0;
+    padding-left: 18px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #d1d5db;
+  }
+
+  .gds-pitch-list li {
+    margin-bottom: 6px;
+  }
+
+  .gds-pitch-list li:last-child {
+    margin-bottom: 0;
+  }
+
+  .gds-cta-btn {
+    display: inline-block;
+    text-align: center;
+    background: #38bdf8;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 13.5px;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+
+  .gds-cta-btn:hover {
+    background: #7dd3fc;
+    transform: translateY(-1px);
+  }
+
+  .gds-cta-secondary {
+    background: #34d399;
+    color: #064e3b;
+  }
+
+  .gds-cta-secondary:hover {
+    background: #6ee7b7;
+  }
+
+  .gds-disclosure {
+    margin: 12px 0 0;
+    text-align: center;
+    font-size: 11.5px;
+    color: #9ca3af;
+  }
+
+  @media (max-width: 768px) {
+    .gds-cards-grid {
+      grid-template-columns: 1fr;
+    }
+    .gds-drawer-bar {
+      padding: 10px 16px;
+    }
+    .gds-drawer-inner {
+      padding: 14px 16px;
+    }
+    .gds-drawer-body {
+      max-height: 65vh;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    const drawer = document.getElementById('gds-affiliate-drawer');
+    const toggle = document.getElementById('gds-drawer-toggle');
+    const label = document.getElementById('gds-toggle-label');
+
+    function toggleDrawer() {
+      const isOpen = drawer.classList.toggle('gds-is-open');
+      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      label.textContent = isOpen ? 'Minimize' : 'View Tools';
+    }
+
+    toggle.addEventListener('click', toggleDrawer);
+    toggle.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleDrawer();
+      }
+    });
+  })();
+</script>
 </body>
 </html>
