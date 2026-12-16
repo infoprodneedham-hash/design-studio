@@ -1633,40 +1633,31 @@ async function handleContactSubmit(event) {
   }
 }
   </script>
-<!-- Geelong Design Studio — Bottom Affiliate Slide-Out Drawer -->
-<div id="gds-affiliate-drawer" class="gds-drawer gds-is-open" role="region" aria-label="Recommended Web Tools">
-  <!-- Top Handle / Toggle Bar -->
-  <div class="gds-drawer-bar" id="gds-drawer-toggle" tabindex="0" role="button" aria-expanded="true" aria-controls="gds-drawer-body">
-    <div class="gds-bar-left">
-      <span class="gds-badge">Partner Picks</span>
-      <span class="gds-bar-title">Geelong Design Studio — Recommended DIY &amp; AI Web Tools</span>
+<!-- Geelong Design Studio — Bottom Affiliate Slide-Out Drawer (Minimized by Default) -->
+<div id="gds-affiliate-drawer" class="gds-drawer" role="region" aria-label="Recommended Web Tools">
+  
+  <!-- Large Bottom Tab / Toggle Bar -->
+  <div class="gds-drawer-bar" id="gds-drawer-toggle" tabindex="0" role="button" aria-expanded="false" aria-controls="gds-drawer-body">
+    <div class="gds-bar-content">
+      <div class="gds-bar-headline-row">
+        <span class="gds-badge">Partner Offers</span>
+        <span class="gds-bar-title">Please see our partners for DIY website builds and AI-ready websites.</span>
+      </div>
+      <p class="gds-bar-subtitle">
+        Geelong Design Studio can offer you custom installs at a <strong>50% discounted rate</strong> for first-time customers.
+      </p>
     </div>
-    <button type="button" class="gds-toggle-btn" aria-label="Minimize or expand partner drawer">
-      <span id="gds-toggle-label">Minimize</span>
-      <svg id="gds-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="6 9 12 15 18 9"></polyline>
+
+    <div class="gds-toggle-btn" id="gds-toggle-btn">
+      <span id="gds-toggle-label">View Offers</span>
+      <svg id="gds-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"></polyline>
       </svg>
-    </button>
+    </div>
   </div>
 
-  <!-- Geelong Design Studio — Semi-Transparent Bottom Affiliate Slide-Out Drawer -->
-<div id="gds-affiliate-drawer" class="gds-drawer gds-is-open" role="region" aria-label="Recommended Web Tools">
-  <!-- Top Handle / Toggle Bar -->
-  <div class="gds-drawer-bar" id="gds-drawer-toggle" tabindex="0" role="button" aria-expanded="true" aria-controls="gds-drawer-body">
-    <div class="gds-bar-left">
-      <span class="gds-badge">Partner Picks</span>
-      <span class="gds-bar-title">Geelong Design Studio — Recommended DIY &amp; AI Web Tools</span>
-    </div>
-    <button type="button" class="gds-toggle-btn" aria-label="Minimize or expand partner drawer">
-      <span id="gds-toggle-label">Minimize</span>
-      <svg id="gds-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="6 9 12 15 18 9"></polyline>
-      </svg>
-    </button>
-  </div>
-
-  <!-- Drawer Content -->
-  <div id="gds-drawer-body" class="gds-drawer-body">
+  <!-- Drawer Content (Hidden by default) -->
+  <div id="gds-drawer-body" class="gds-drawer-body" hidden>
     <div class="gds-drawer-inner">
       <div class="gds-cards-grid">
         
@@ -1710,48 +1701,58 @@ async function handleContactSubmit(event) {
 
       </div>
       <p class="gds-disclosure">
-        Partner recommendation from GeelongDesignStudio.com • Affiliate links may earn a commission at no extra cost to you.
+        Partner recommendation from GeelongDesignStudio.com • First-time customer 50% custom install discount available on request • Affiliate links may earn a commission at no extra cost to you.
       </p>
     </div>
   </div>
 </div>
 
 <style>
+  .gds-drawer,
+  .gds-drawer * {
+    box-sizing: border-box;
+  }
+
   .gds-drawer {
     position: fixed;
     left: 0;
     right: 0;
     bottom: 0;
-    z-index: 99999;
+    z-index: 2147483000;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    /* Semi-transparent dark backdrop with frosted glass blur */
     background: rgba(15, 23, 42, 0.72);
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
     color: #f9fafb;
-    border-top: 2px solid rgba(56, 189, 248, 0.85);
-    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.28);
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+    border-top: 2px solid rgba(56, 189, 248, 0.9);
+    box-shadow: 0 -10px 32px rgba(0, 0, 0, 0.32);
   }
 
-  /* Toggle Bar */
+  /* Larger Clickable Bottom Tab */
   .gds-drawer-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 24px;
-    background: rgba(15, 23, 42, 0.55);
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 24px;
     cursor: pointer;
     user-select: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     transition: background 0.2s ease;
   }
 
   .gds-drawer-bar:hover {
-    background: rgba(30, 41, 59, 0.75);
+    background: rgba(30, 41, 59, 0.45);
   }
 
-  .gds-bar-left {
+  .gds-bar-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .gds-bar-headline-row {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -1764,58 +1765,94 @@ async function handleContactSubmit(event) {
     font-size: 11px;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
-    padding: 3px 8px;
+    letter-spacing: 0.06em;
+    padding: 3px 9px;
     border-radius: 999px;
+    flex-shrink: 0;
   }
 
   .gds-bar-title {
-    font-size: 14px;
-    font-weight: 600;
-    color: #f1f5f9;
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.3;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  }
+
+  .gds-bar-subtitle {
+    margin: 0;
+    font-size: 13.5px;
+    color: #e2e8f0;
+    line-height: 1.4;
+  }
+
+  .gds-bar-subtitle strong {
+    color: #7dd3fc;
+    font-weight: 700;
   }
 
   .gds-toggle-btn {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    background: rgba(255, 255, 255, 0.12);
-    color: #e2e8f0;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 6px;
-    padding: 5px 10px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
+    gap: 8px;
+    background: #38bdf8;
+    color: #0f172a;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 13.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: 0 2px 10px rgba(56, 189, 248, 0.3);
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+
+  .gds-drawer-bar:hover .gds-toggle-btn {
+    background: #7dd3fc;
+  }
+
+  .gds-drawer.gds-is-open .gds-toggle-btn {
+    background: rgba(255, 255, 255, 0.14);
+    color: #f1f5f9;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: none;
   }
 
   #gds-chevron {
-    transition: transform 0.3s ease;
+    transition: transform 0.25s ease;
   }
 
-  .gds-drawer:not(.gds-is-open) #gds-chevron {
+  .gds-drawer.gds-is-open #gds-chevron {
     transform: rotate(180deg);
   }
 
   /* Sliding Body */
   .gds-drawer-body {
-    max-height: 520px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    max-height: 70vh;
     overflow-y: auto;
-    transition: max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
-    opacity: 1;
+    animation: gdsSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .gds-drawer:not(.gds-is-open) .gds-drawer-body {
-    max-height: 0;
-    overflow: hidden;
-    opacity: 0;
+  .gds-drawer-body[hidden] {
+    display: none !important;
+  }
+
+  @keyframes gdsSlideUp {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   .gds-drawer-inner {
-    max-width: 1120px;
+    max-width: 1200px;
     margin: 0 auto;
-    padding: 20px 24px 16px;
+    padding: 20px 24px 18px;
   }
 
   .gds-cards-grid {
@@ -1825,14 +1862,14 @@ async function handleContactSubmit(event) {
   }
 
   .gds-card {
-    background: rgba(30, 41, 59, 0.68);
+    background: rgba(30, 41, 59, 0.72);
     border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 12px;
     padding: 18px 20px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
   }
 
   .gds-card-header {
@@ -1910,47 +1947,84 @@ async function handleContactSubmit(event) {
   }
 
   .gds-disclosure {
-    margin: 12px 0 0;
+    margin: 14px 0 0;
     text-align: center;
     font-size: 11.5px;
     color: #cbd5e1;
   }
 
   @media (max-width: 768px) {
+    .gds-drawer-bar {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 14px 16px;
+      gap: 12px;
+    }
+    .gds-bar-title {
+      font-size: 14.5px;
+    }
+    .gds-bar-subtitle {
+      font-size: 12.5px;
+    }
+    .gds-toggle-btn {
+      width: 100%;
+      justify-content: center;
+      padding: 9px 14px;
+    }
     .gds-cards-grid {
       grid-template-columns: 1fr;
     }
-    .gds-drawer-bar {
-      padding: 10px 16px;
-    }
     .gds-drawer-inner {
       padding: 14px 16px;
-    }
-    .gds-drawer-body {
-      max-height: 65vh;
     }
   }
 </style>
 
 <script>
   (function () {
-    const drawer = document.getElementById('gds-affiliate-drawer');
-    const toggle = document.getElementById('gds-drawer-toggle');
-    const label = document.getElementById('gds-toggle-label');
+    function initGdsDrawer() {
+      var drawer = document.getElementById('gds-affiliate-drawer');
+      var toggle = document.getElementById('gds-drawer-toggle');
+      var body = document.getElementById('gds-drawer-body');
+      var label = document.getElementById('gds-toggle-label');
 
-    function toggleDrawer() {
-      const isOpen = drawer.classList.toggle('gds-is-open');
-      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      label.textContent = isOpen ? 'Minimize' : 'View Tools';
+      if (!drawer || !toggle || !body || !label) return;
+
+      function setDrawerState(open) {
+        if (open) {
+          drawer.classList.add('gds-is-open');
+          body.removeAttribute('hidden');
+          toggle.setAttribute('aria-expanded', 'true');
+          label.textContent = 'Minimize';
+        } else {
+          drawer.classList.remove('gds-is-open');
+          body.setAttribute('hidden', '');
+          toggle.setAttribute('aria-expanded', 'false');
+          label.textContent = 'View Offers';
+        }
+      }
+
+      toggle.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var isCurrentlyOpen = drawer.classList.contains('gds-is-open');
+        setDrawerState(!isCurrentlyOpen);
+      });
+
+      toggle.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          var isCurrentlyOpen = drawer.classList.contains('gds-is-open');
+          setDrawerState(!isCurrentlyOpen);
+        }
+      });
     }
 
-    toggle.addEventListener('click', toggleDrawer);
-    toggle.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        toggleDrawer();
-      }
-    });
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initGdsDrawer);
+    } else {
+      initGdsDrawer();
+    }
   })();
 </script>
 </body>
